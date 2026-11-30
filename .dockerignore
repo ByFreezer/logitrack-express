@@ -1,0 +1,11 @@
+node_modules
+.git
+.vscode
+dist
+www
+evidence
+*.pdf
+*.docx
+*.log
+.DS_Store
+Thumbs.db

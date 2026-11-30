@@ -1,0 +1,88 @@
+<ion-item
+  class="package-item"
+  [class.status-in-transit]="pkg.status === 'IN_TRANSIT'"
+  [class.status-inspected]="pkg.status === 'INSPECTED'"
+  [class.status-rejected]="pkg.status === 'REJECTED'"
+  [class.priority-critical]="pkg.priority === 'CRITICAL'"
+  lines="full"
+>
+  <div class="package-container" role="article" [attr.aria-label]="'Paquete ' + pkg.trackingCode + ', estado ' + getStatusText(pkg.status)">
+    <!-- Cabecera de la ficha: Código, Prioridad y Estado -->
+    <div class="package-header">
+      <div class="code-badge-group">
+        <ion-icon name="cube-outline" class="package-icon" aria-hidden="true"></ion-icon>
+        <span class="tracking-code">{{ pkg.trackingCode }}</span>
+      </div>
+      
+      <div class="badges-wrapper">
+        <ion-badge
+          [color]="getPriorityColor(pkg.priority)"
+          class="badge-priority"
+          [attr.aria-label]="'Prioridad: ' + pkg.priority"
+        >
+          {{ pkg.priority }}
+        </ion-badge>
+        
+        <ion-badge
+          [color]="getStatusColor(pkg.status)"
+          class="badge-status"
+          [attr.aria-label]="'Estado: ' + getStatusText(pkg.status)"
+        >
+          {{ pkg.status }}
+        </ion-badge>
+      </div>
+    </div>
+
+    <!-- Detalles del envío: Destino, Peso y Registro -->
+    <div class="package-details">
+      <div class="detail-row">
+        <ion-icon name="location-outline" class="detail-icon" aria-hidden="true"></ion-icon>
+        <span class="detail-label">Destino:</span>
+        <strong class="detail-value">{{ pkg.destinationHub }}</strong>
+      </div>
+
+      <div class="detail-subgrid">
+        <div class="detail-row">
+          <ion-icon name="scale-outline" class="detail-icon" aria-hidden="true"></ion-icon>
+          <span class="detail-label">Peso:</span>
+          <span class="detail-value">{{ pkg.weightKg | number:'1.1-2' }} kg</span>
+        </div>
+        
+        <div class="detail-row">
+          <ion-icon name="time-outline" class="detail-icon" aria-hidden="true"></ion-icon>
+          <span class="detail-label">Recepción:</span>
+          <span class="detail-value">{{ pkg.timestamp | date:'HH:mm:ss - dd/MM/yyyy' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de acciones rápidas para operario industrial -->
+    <div class="package-actions" role="group" [attr.aria-label]="'Acciones para paquete ' + pkg.trackingCode">
+      <ion-button
+        fill="solid"
+        color="success"
+        size="default"
+        class="action-btn inspect-btn"
+        [disabled]="pkg.status === 'INSPECTED'"
+        (click)="onMarkInspected($event)"
+        [attr.aria-label]="'Aprobar e inspeccionar paquete ' + pkg.trackingCode"
+      >
+        <ion-icon slot="start" name="checkmark-circle-outline" aria-hidden="true"></ion-icon>
+        <span>Inspeccionar</span>
+      </ion-button>
+
+      <ion-button
+        fill="solid"
+        color="danger"
+        size="default"
+        class="action-btn reject-btn"
+        [disabled]="pkg.status === 'REJECTED'"
+        (click)="onMarkRejected($event)"
+        [attr.aria-label]="'Rechazar paquete ' + pkg.trackingCode"
+      >
+        <ion-icon slot="start" name="close-circle-outline" aria-hidden="true"></ion-icon>
+        <span>Rechazar</span>
+      </ion-button>
+    </div>
+  </div>
+</ion-item>
